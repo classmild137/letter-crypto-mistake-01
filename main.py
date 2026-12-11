@@ -33,12 +33,11 @@ MAX_CHARS = 700
 
 def main() -> None:
     letter = LETTER.strip()
-    assert letter, "letter must not be empty"
-    assert letter.strip(), "letter must not be only white space"
+    assert letter, "letter must not be empty or only white space"
     assert len(letter) <= MAX_CHARS, (
         f"letter is {len(letter)} chars, over {MAX_CHARS}"
     )
-    assert letter == " ".join(letter.split()) or "\n\n" in letter, (
+    assert "\n\n" in letter and "  " not in letter.replace("\n\n", " "), (
         "letter has doubled/irregular spacing"
     )
     # Grader runs with /output; allow OUTPUT_DIR override for local checks.
